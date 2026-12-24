@@ -48,17 +48,17 @@
 <h3>4. Контроль батареї (1S2P)</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>Параметр</th><th>За замовчуванням</th><th>Одиниця</th><th>Опис і вплив</th></tr></thead><tbody>
-<tr><td><code>BATTERY_DIVIDER_R_TOP_KOHM</code></td><td>47</td><td>кОм</td><td>Верхній резистор дільника (від «плюса» акумулятора до GPIO34). Має відповідати реально встановленому резистору.</td></tr>
-<tr><td><code>BATTERY_DIVIDER_R_BOTTOM_KOHM</code></td><td>100</td><td>кОм</td><td>Нижній резистор дільника (від GPIO34 до GND).</td></tr>
+<tr><td><code>BATTERY_DIVIDER_R_TOP_KOHM</code></td><td>10</td><td>кОм</td><td>Верхній резистор дільника (від «плюса» акумулятора до GPIO34). Має відповідати реально встановленому резистору. При 10 / 10 кОм на GPIO34 надходить половина напруги акумулятора (≈ 2,1 В при 4,2 В).</td></tr>
+<tr><td><code>BATTERY_DIVIDER_R_BOTTOM_KOHM</code></td><td>10</td><td>кОм</td><td>Нижній резистор дільника (від GPIO34 до GND).</td></tr>
 <tr><td><code>BATTERY_CALIBRATION_FACTOR</code></td><td>1.00</td><td>—</td><td>Коефіцієнт калібрування: напруга за мультиметром ÷ напруга в Serial.</td></tr>
-<tr><td><code>BATTERY_LOW_VOLTAGE</code></td><td>3.50</td><td>В</td><td>Поріг «низький заряд» (1 пара імпульсів). Напруга одного Li-ion елемента під легким навантаженням. Має бути більшим за BATTERY_CRITICAL_VOLTAGE.</td></tr>
+<tr><td><code>BATTERY_LOW_VOLTAGE</code></td><td>3.40</td><td>В</td><td>Поріг «низький заряд» (1 пара імпульсів). Напруга одного Li-ion елемента під легким навантаженням. Має бути більшим за BATTERY_CRITICAL_VOLTAGE.</td></tr>
 <tr><td><code>BATTERY_CRITICAL_VOLTAGE</code></td><td>3.30</td><td>В</td><td>Поріг «критичний заряд» (2 пари імпульсів). Має бути більшим за BATTERY_CUTOFF_WARNING.</td></tr>
-<tr><td><code>BATTERY_CUTOFF_WARNING</code></td><td>3.15</td><td>В</td><td>Поріг «дуже критичний заряд» (3 пари імпульсів): заряджайте негайно. Захист модуля TP4056 відключає акумулятор лише біля 2,4–2,5 В, тому попередження подається значно раніше.</td></tr>
+<tr><td><code>BATTERY_CUTOFF_WARNING</code></td><td>3.20</td><td>В</td><td>Поріг «дуже критичний заряд» (3 пари імпульсів): заряджайте негайно. Захист модуля TP4056 відключає акумулятор лише біля 2,4–2,5 В, тому попередження подається значно раніше.</td></tr>
 <tr><td><code>BATTERY_HYSTERESIS_V</code></td><td>0.10</td><td>В</td><td>Щоб повернутися на кращий рівень, напруга має піднятися над порогом на це значення. Запобігає «блиманню» попереджень біля порогу.</td></tr>
 <tr><td><code>BATTERY_FILTER_ALPHA</code></td><td>0.30</td><td>0–1</td><td>Згладжування напруги: частка нового вимірювання. Менше — плавніше, але повільніша реакція. При вимірюваннях кожні 5 с значення 0,30 дає усереднення приблизно за 15–20 с.</td></tr>
 <tr><td><code>BATTERY_READ_INTERVAL_MS</code></td><td>5000</td><td>мс</td><td>Як часто вимірюється напруга. Вимірювання виконується лише тоді, коли мотори не вібрують.</td></tr>
 <tr><td><code>BATTERY_FIRST_WARNING_DELAY_MS</code></td><td>5000</td><td>мс</td><td>Час після старту (або після погіршення рівня заряду) до першого попередження.</td></tr>
-<tr><td><code>LOW_BATTERY_WARNING_INTERVAL_MS</code></td><td>60000</td><td>мс</td><td>Період повторення попередження «низький заряд».</td></tr>
+<tr><td><code>LOW_BATTERY_WARNING_INTERVAL_MS</code></td><td>300000</td><td>мс</td><td>Період повторення попередження «низький заряд».</td></tr>
 <tr><td><code>CRITICAL_BATTERY_WARNING_INTERVAL_MS</code></td><td>15000</td><td>мс</td><td>Період повторення попередження «критичний заряд».</td></tr>
 <tr><td><code>VERY_CRITICAL_WARNING_INTERVAL_MS</code></td><td>5000</td><td>мс</td><td>Період повторення попередження «дуже критичний заряд».</td></tr>
 <tr><td><code>LOW_BATTERY_WARNING_PAIRS</code><br><code>CRITICAL_BATTERY_WARNING_PAIRS</code><br><code>VERY_CRITICAL_BATTERY_WARNING_PAIRS</code></td><td>1 / 2 / 3</td><td>пар</td><td>Кількість пар імпульсів для кожного рівня: низький / критичний / дуже критичний.</td></tr>
@@ -67,10 +67,20 @@
 <tr><td><code>BATTERY_PAIR_GAP_MS</code></td><td>450</td><td>мс</td><td>Пауза між парами.</td></tr>
 <tr><td><code>BATTERY_ADC_SAMPLES</code></td><td>16</td><td>шт.</td><td>Скільки показань АЦП усереднюється за одне вимірювання (між ними пауза BATTERY_ADC_SAMPLE_DELAY_MS = 2 мс). Більше — менше шуму, але довше блокується програма під час вимірювання (≈ 32 мс).</td></tr>
 </tbody></table></div>
-<h3>5. Службові сигнали та діагностика</h3>
+<h3>5. Керування моторами та захист від слабкого живлення</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>Параметр</th><th>За замовчуванням</th><th>Одиниця</th><th>Опис і вплив</th></tr></thead><tbody>
-<tr><td><code>MOTOR_SELF_TEST_ON_MS</code></td><td>180</td><td>мс</td><td>Тривалість вібрації кожного мотора під час самотесту при старті (порядок: лівий → центральний → правий).</td></tr>
+<tr><td><code>MOTOR_SOFT_START_MS</code></td><td>40</td><td>мс</td><td>М’який пуск: при кожному ввімкненні мотора потужність ШІМ плавно зростає від MOTOR_START_DUTY_PERCENT до 100 % за цей час. Це зменшує пусковий струм (важливо при слабких контактах або слабкому акумуляторі). Більше — м’якший пуск, але короткі імпульси відчуваються слабше; тримайте значно меншим за найкоротший імпульс (120 мс). 0 — одразу повна потужність (як у версіях до 1.4).</td></tr>
+<tr><td><code>MOTOR_START_DUTY_PERCENT</code></td><td>50</td><td>%</td><td>Потужність на початку м’якого пуску. Більше — мотор розкручується надійніше, але пусковий струм більший (100 — без м’якого пуску). Менше — менший струм, але мотор може стартувати мляво.</td></tr>
+<tr><td><code>MOTOR_STAGGER_MS</code></td><td>20</td><td>мс</td><td>Якщо кілька моторів вмикаються одночасно (сигнали про перешкоду або службові), кожен наступний стартує із цією затримкою, щоб пускові струми не додавалися. Одиночний мотор стартує одразу. Вимикаються мотори разом, тому затримані вібрують трохи коротше. 0 — без затримки.</td></tr>
+<tr><td><code>SKIP_SELF_TEST_AFTER_ABNORMAL_RESET</code></td><td>true</td><td>true / false</td><td>Після нештатного перезапуску (просідання живлення, програмний збій, watchdog) самотест моторів пропускається: користувач, імовірно, йде, а додаткове навантаження може спричинити ще один перезапуск. Після звичайного ввімкнення (зокрема після повної втрати живлення) самотест виконується. false — самотест і після нештатного перезапуску.</td></tr>
+<tr><td><code>MOTOR_PWM_FREQ_HZ</code></td><td>20000</td><td>Гц</td><td>Частота ШІМ для входів TB6612FNG. 20 кГц — вище чутного діапазону, тому керування не пищить. Зазвичай не змінюється.</td></tr>
+<tr><td><code>MOTOR_PWM_RESOLUTION_BITS</code></td><td>10</td><td>біт</td><td>Роздільна здатність ШІМ (10 біт — рівні 0–1023). Зазвичай не змінюється.</td></tr>
+</tbody></table></div>
+<h3>6. Службові сигнали та діагностика</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Параметр</th><th>За замовчуванням</th><th>Одиниця</th><th>Опис і вплив</th></tr></thead><tbody>
+<tr><td><code>MOTOR_SELF_TEST_ON_MS</code></td><td>180</td><td>мс</td><td>Тривалість вібрації кожного мотора під час самотесту при старті (порядок: лівий → центральний → правий). Після нештатного перезапуску самотест пропускається (див. SKIP_SELF_TEST_AFTER_ABNORMAL_RESET).</td></tr>
 <tr><td><code>MOTOR_SELF_TEST_OFF_MS</code></td><td>150</td><td>мс</td><td>Пауза між моторами під час самотесту.</td></tr>
 <tr><td><code>SENSOR_ERROR_PULSES</code></td><td>9</td><td>шт.</td><td>Кількість коротких імпульсів усіма моторами, якщо при старті не запустився хоча б один датчик.</td></tr>
 <tr><td><code>SENSOR_ERROR_ON_MS</code><br><code>SENSOR_ERROR_OFF_MS</code></td><td>120 / 120</td><td>мс</td><td>Тривалість імпульсу / пауза в сигналі помилки датчиків.</td></tr>
@@ -78,16 +88,16 @@
 <tr><td><code>LOG_BATTERY</code></td><td>true</td><td>true / false</td><td>Друкувати стан батареї в Serial при кожному вимірюванні.</td></tr>
 <tr><td><code>DISTANCE_PRINT_INTERVAL_MS</code></td><td>300</td><td>мс</td><td>Як часто друкувати відстані в Serial Monitor.</td></tr>
 </tbody></table></div>
-<h3>6. Апаратна частина (піни та адреси)</h3>
+<h3>7. Апаратна частина (піни та адреси)</h3>
 <p>Змінюйте ці значення лише тоді, коли змінилась схема підключення.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Параметр</th><th>За замовчуванням</th><th>Одиниця</th><th>Опис і вплив</th></tr></thead><tbody>
 <tr><td><code>I2C_SDA</code></td><td>21</td><td>GPIO</td><td>Лінія даних I2C (SDA) датчиків.</td></tr>
 <tr><td><code>I2C_SCL</code></td><td>22</td><td>GPIO</td><td>Лінія тактування I2C (SCL) датчиків.</td></tr>
 <tr><td><code>XSHUT_LEFT</code><br><code>XSHUT_CENTER</code><br><code>XSHUT_RIGHT</code></td><td>25 / 26 / 27</td><td>GPIO</td><td>Піни вимкнення (XSHUT) лівого, центрального й правого датчиків; потрібні для призначення унікальних адрес I2C при старті.</td></tr>
-<tr><td><code>MOTOR_LEFT</code><br><code>MOTOR_CENTER</code><br><code>MOTOR_RIGHT</code></td><td>16 / 17 / 18</td><td>GPIO</td><td>Керуючі виходи лівого, центрального й правого вібромоторів (на входи PWMA/PWMB драйверів TB6612FNG). При старті самотест іде в порядку лівий → центральний → правий; перевірте, що фізичні мотори вібрують у цьому порядку.</td></tr>
+<tr><td><code>MOTOR_LEFT</code><br><code>MOTOR_CENTER</code><br><code>MOTOR_RIGHT</code></td><td>16 / 17 / 18</td><td>GPIO</td><td>ШІМ-виходи керування лівим, центральним і правим вібромоторами (на входи PWMA/PWMB драйверів TB6612FNG). Самотест іде в порядку лівий → центральний → правий; перевірте, що фізичні мотори вібрують у цьому порядку.</td></tr>
 <tr><td><code>BATTERY_ADC_PIN</code></td><td>34</td><td>GPIO</td><td>Вхід АЦП для напруги акумулятора (середня точка дільника). Використовуйте пін ADC1 (GPIO32–39).</td></tr>
 <tr><td><code>ADDR_LEFT</code><br><code>ADDR_CENTER</code><br><code>ADDR_RIGHT</code></td><td>0x30 / 0x31 / 0x32</td><td>адреса I2C</td><td>Адреси I2C, які призначаються датчикам при старті. Змінюйте лише у разі конфлікту з іншими пристроями I2C.</td></tr>
-<tr><td><code>MOTOR_ON</code><br><code>MOTOR_OFF</code></td><td>HIGH / LOW</td><td>рівень</td><td>Логічні рівні, що вмикають і вимикають мотор. Поміняйте місцями, якщо драйвер працює навпаки.</td></tr>
+<tr><td><code>MOTOR_ON</code><br><code>MOTOR_OFF</code></td><td>HIGH / LOW</td><td>рівень</td><td>Полярність керування задає MOTOR_ON: при HIGH мотор вмикається високим рівнем, при LOW сигнал ШІМ інвертується (якщо драйвер працює навпаки). MOTOR_OFF — протилежний рівень; поточний код його окремо не використовує.</td></tr>
 </tbody></table></div>
 </section>

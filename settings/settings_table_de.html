@@ -48,17 +48,17 @@
 <h3>4. Akkuüberwachung (1S2P)</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>Parameter</th><th>Standardwert</th><th>Einheit</th><th>Beschreibung und Wirkung</th></tr></thead><tbody>
-<tr><td><code>BATTERY_DIVIDER_R_TOP_KOHM</code></td><td>47</td><td>kΩ</td><td>Oberer Widerstand des Spannungsteilers (vom Akku-Pluspol zu GPIO34). Muss dem tatsächlich verbauten Widerstand entsprechen.</td></tr>
-<tr><td><code>BATTERY_DIVIDER_R_BOTTOM_KOHM</code></td><td>100</td><td>kΩ</td><td>Unterer Widerstand des Spannungsteilers (von GPIO34 nach GND).</td></tr>
+<tr><td><code>BATTERY_DIVIDER_R_TOP_KOHM</code></td><td>10</td><td>kΩ</td><td>Oberer Widerstand des Spannungsteilers (vom Akku-Pluspol zu GPIO34). Muss dem tatsächlich verbauten Widerstand entsprechen. Bei 10 / 10 kΩ liegt an GPIO34 die halbe Akkuspannung an (≈ 2,1 V bei 4,2 V).</td></tr>
+<tr><td><code>BATTERY_DIVIDER_R_BOTTOM_KOHM</code></td><td>10</td><td>kΩ</td><td>Unterer Widerstand des Spannungsteilers (von GPIO34 nach GND).</td></tr>
 <tr><td><code>BATTERY_CALIBRATION_FACTOR</code></td><td>1.00</td><td>—</td><td>Kalibrierfaktor: Multimeter-Spannung ÷ Spannung im Serial-Monitor.</td></tr>
-<tr><td><code>BATTERY_LOW_VOLTAGE</code></td><td>3.50</td><td>V</td><td>Schwelle „niedriger Ladestand“ (1 Impulspaar). Spannung einer einzelnen Li-Ion-Zelle unter leichter Last. Muss höher sein als BATTERY_CRITICAL_VOLTAGE.</td></tr>
+<tr><td><code>BATTERY_LOW_VOLTAGE</code></td><td>3.40</td><td>V</td><td>Schwelle „niedriger Ladestand“ (1 Impulspaar). Spannung einer einzelnen Li-Ion-Zelle unter leichter Last. Muss höher sein als BATTERY_CRITICAL_VOLTAGE.</td></tr>
 <tr><td><code>BATTERY_CRITICAL_VOLTAGE</code></td><td>3.30</td><td>V</td><td>Schwelle „kritischer Ladestand“ (2 Impulspaare). Muss höher sein als BATTERY_CUTOFF_WARNING.</td></tr>
-<tr><td><code>BATTERY_CUTOFF_WARNING</code></td><td>3.15</td><td>V</td><td>Schwelle „sehr kritischer Ladestand“ (3 Impulspaare): sofort laden. Der Schutz des TP4056-Moduls trennt den Akku erst bei etwa 2,4–2,5 V, daher wird deutlich früher gewarnt.</td></tr>
+<tr><td><code>BATTERY_CUTOFF_WARNING</code></td><td>3.20</td><td>V</td><td>Schwelle „sehr kritischer Ladestand“ (3 Impulspaare): sofort laden. Der Schutz des TP4056-Moduls trennt den Akku erst bei etwa 2,4–2,5 V, daher wird deutlich früher gewarnt.</td></tr>
 <tr><td><code>BATTERY_HYSTERESIS_V</code></td><td>0.10</td><td>V</td><td>Um auf eine bessere Stufe zurückzukehren, muss die Spannung um diesen Wert über die Schwelle steigen. Verhindert ein „Flackern“ der Warnungen nahe einer Schwelle.</td></tr>
 <tr><td><code>BATTERY_FILTER_ALPHA</code></td><td>0.30</td><td>0–1</td><td>Glättung der Spannung: Anteil der neuen Messung. Niedriger: ruhiger, aber langsamere Reaktion. Bei Messungen alle 5 s mittelt 0,30 über etwa 15–20 s.</td></tr>
 <tr><td><code>BATTERY_READ_INTERVAL_MS</code></td><td>5000</td><td>ms</td><td>Wie oft die Spannung gemessen wird. Gemessen wird nur, solange die Motoren nicht vibrieren.</td></tr>
 <tr><td><code>BATTERY_FIRST_WARNING_DELAY_MS</code></td><td>5000</td><td>ms</td><td>Zeit nach dem Start (oder nach einer Verschlechterung des Ladestands) bis zur ersten Warnung.</td></tr>
-<tr><td><code>LOW_BATTERY_WARNING_INTERVAL_MS</code></td><td>60000</td><td>ms</td><td>Wiederholungsintervall der Warnung „niedriger Ladestand“.</td></tr>
+<tr><td><code>LOW_BATTERY_WARNING_INTERVAL_MS</code></td><td>300000</td><td>ms</td><td>Wiederholungsintervall der Warnung „niedriger Ladestand“.</td></tr>
 <tr><td><code>CRITICAL_BATTERY_WARNING_INTERVAL_MS</code></td><td>15000</td><td>ms</td><td>Wiederholungsintervall der Warnung „kritischer Ladestand“.</td></tr>
 <tr><td><code>VERY_CRITICAL_WARNING_INTERVAL_MS</code></td><td>5000</td><td>ms</td><td>Wiederholungsintervall der Warnung „sehr kritischer Ladestand“.</td></tr>
 <tr><td><code>LOW_BATTERY_WARNING_PAIRS</code><br><code>CRITICAL_BATTERY_WARNING_PAIRS</code><br><code>VERY_CRITICAL_BATTERY_WARNING_PAIRS</code></td><td>1 / 2 / 3</td><td>Paare</td><td>Anzahl der Impulspaare je Stufe: niedrig / kritisch / sehr kritisch.</td></tr>
@@ -67,10 +67,20 @@
 <tr><td><code>BATTERY_PAIR_GAP_MS</code></td><td>450</td><td>ms</td><td>Pause zwischen den Paaren.</td></tr>
 <tr><td><code>BATTERY_ADC_SAMPLES</code></td><td>16</td><td>Stk.</td><td>Anzahl der ADC-Messwerte, die pro Messung gemittelt werden (mit einer Pause von BATTERY_ADC_SAMPLE_DELAY_MS = 2 ms dazwischen). Höher: weniger Rauschen, aber das Programm ist während der Messung länger blockiert (≈ 32 ms).</td></tr>
 </tbody></table></div>
-<h3>5. Servicesignale und Diagnose</h3>
+<h3>5. Motoransteuerung und Schutz bei schwacher Stromversorgung</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>Parameter</th><th>Standardwert</th><th>Einheit</th><th>Beschreibung und Wirkung</th></tr></thead><tbody>
-<tr><td><code>MOTOR_SELF_TEST_ON_MS</code></td><td>180</td><td>ms</td><td>Vibrationsdauer jedes Motors beim Selbsttest nach dem Start (Reihenfolge: links → Mitte → rechts).</td></tr>
+<tr><td><code>MOTOR_SOFT_START_MS</code></td><td>40</td><td>ms</td><td>Sanftanlauf: Bei jedem Motorstart steigt die PWM-Leistung in dieser Zeit von MOTOR_START_DUTY_PERCENT auf 100 %. Das senkt den Anlaufstrom (wichtig bei schwachen Kontakten oder schwachem Akku). Höher: sanfterer Anlauf, aber kurze Impulse fühlen sich schwächer an; deutlich kürzer als den kürzesten Impuls (120 ms) halten. 0 = sofort volle Leistung (wie in Versionen bis 1.4).</td></tr>
+<tr><td><code>MOTOR_START_DUTY_PERCENT</code></td><td>50</td><td>%</td><td>Leistung zu Beginn des Sanftanlaufs. Höher: Der Motor läuft zuverlässiger an, aber der Anlaufstrom ist größer (100 = kein Sanftanlauf). Niedriger: weniger Strom, aber der Motor läuft eventuell träge an.</td></tr>
+<tr><td><code>MOTOR_STAGGER_MS</code></td><td>20</td><td>ms</td><td>Werden mehrere Motoren gleichzeitig eingeschaltet (Hindernis- oder Servicesignale), startet jeder weitere um diese Zeit später, damit sich die Anlaufströme nicht addieren. Ein einzelner Motor startet sofort. Die Motoren schalten gemeinsam ab, verzögerte vibrieren daher etwas kürzer. 0 = keine Verzögerung.</td></tr>
+<tr><td><code>SKIP_SELF_TEST_AFTER_ABNORMAL_RESET</code></td><td>true</td><td>true / false</td><td>Nach einem außerplanmäßigen Neustart (Spannungseinbruch, Softwareabsturz, Watchdog) wird der Motor-Selbsttest übersprungen: Der Nutzer ist vermutlich unterwegs, und die zusätzliche Last könnte einen weiteren Neustart auslösen. Nach normalem Einschalten (auch nach vollständigem Stromausfall) läuft der Selbsttest. false: Der Selbsttest läuft auch nach einem außerplanmäßigen Neustart.</td></tr>
+<tr><td><code>MOTOR_PWM_FREQ_HZ</code></td><td>20000</td><td>Hz</td><td>PWM-Frequenz für die Eingänge der TB6612FNG. 20 kHz liegen über dem Hörbereich, die Ansteuerung pfeift daher nicht. Wird normalerweise nicht geändert.</td></tr>
+<tr><td><code>MOTOR_PWM_RESOLUTION_BITS</code></td><td>10</td><td>Bit</td><td>PWM-Auflösung (10 Bit = Stufen 0–1023). Wird normalerweise nicht geändert.</td></tr>
+</tbody></table></div>
+<h3>6. Servicesignale und Diagnose</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Parameter</th><th>Standardwert</th><th>Einheit</th><th>Beschreibung und Wirkung</th></tr></thead><tbody>
+<tr><td><code>MOTOR_SELF_TEST_ON_MS</code></td><td>180</td><td>ms</td><td>Vibrationsdauer jedes Motors beim Selbsttest nach dem Start (Reihenfolge: links → Mitte → rechts). Nach einem außerplanmäßigen Neustart entfällt der Selbsttest (siehe SKIP_SELF_TEST_AFTER_ABNORMAL_RESET).</td></tr>
 <tr><td><code>MOTOR_SELF_TEST_OFF_MS</code></td><td>150</td><td>ms</td><td>Pause zwischen den Motoren beim Selbsttest.</td></tr>
 <tr><td><code>SENSOR_ERROR_PULSES</code></td><td>9</td><td>Stk.</td><td>Anzahl kurzer Impulse auf allen Motoren, wenn beim Einschalten mindestens ein Sensor nicht gestartet ist.</td></tr>
 <tr><td><code>SENSOR_ERROR_ON_MS</code><br><code>SENSOR_ERROR_OFF_MS</code></td><td>120 / 120</td><td>ms</td><td>Impulsdauer / Pause im Fehlersignal der Sensoren.</td></tr>
@@ -78,16 +88,16 @@
 <tr><td><code>LOG_BATTERY</code></td><td>true</td><td>true / false</td><td>Gibt den Akkustatus bei jeder Messung im Serial-Monitor aus.</td></tr>
 <tr><td><code>DISTANCE_PRINT_INTERVAL_MS</code></td><td>300</td><td>ms</td><td>Wie oft die Entfernungen im Serial-Monitor ausgegeben werden.</td></tr>
 </tbody></table></div>
-<h3>6. Hardware (Pins und Adressen)</h3>
+<h3>7. Hardware (Pins und Adressen)</h3>
 <p>Diese Werte nur ändern, wenn sich die Verdrahtung geändert hat.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Parameter</th><th>Standardwert</th><th>Einheit</th><th>Beschreibung und Wirkung</th></tr></thead><tbody>
 <tr><td><code>I2C_SDA</code></td><td>21</td><td>GPIO</td><td>I2C-Datenleitung (SDA) der Sensoren.</td></tr>
 <tr><td><code>I2C_SCL</code></td><td>22</td><td>GPIO</td><td>I2C-Taktleitung (SCL) der Sensoren.</td></tr>
 <tr><td><code>XSHUT_LEFT</code><br><code>XSHUT_CENTER</code><br><code>XSHUT_RIGHT</code></td><td>25 / 26 / 27</td><td>GPIO</td><td>Shutdown-Pins des linken, mittleren und rechten Sensors; dienen beim Start zur Vergabe eindeutiger I2C-Adressen.</td></tr>
-<tr><td><code>MOTOR_LEFT</code><br><code>MOTOR_CENTER</code><br><code>MOTOR_RIGHT</code></td><td>16 / 17 / 18</td><td>GPIO</td><td>Steuerausgänge der linken, mittleren und rechten Vibrationsmotoren (an die Eingänge PWMA/PWMB der TB6612FNG-Treiber). Beim Start läuft der Selbsttest links → Mitte → rechts; prüfen Sie, dass die tatsächlichen Motoren in dieser Reihenfolge vibrieren.</td></tr>
+<tr><td><code>MOTOR_LEFT</code><br><code>MOTOR_CENTER</code><br><code>MOTOR_RIGHT</code></td><td>16 / 17 / 18</td><td>GPIO</td><td>PWM-Steuerausgänge für den linken, mittleren und rechten Vibrationsmotor (an die Eingänge PWMA/PWMB der TB6612FNG-Treiber). Der Selbsttest läuft links → Mitte → rechts; prüfen Sie, dass die tatsächlichen Motoren in dieser Reihenfolge vibrieren.</td></tr>
 <tr><td><code>BATTERY_ADC_PIN</code></td><td>34</td><td>GPIO</td><td>ADC-Eingang für die Akkuspannung (Mittelpunkt des Spannungsteilers). Einen ADC1-Pin verwenden (GPIO32–39).</td></tr>
 <tr><td><code>ADDR_LEFT</code><br><code>ADDR_CENTER</code><br><code>ADDR_RIGHT</code></td><td>0x30 / 0x31 / 0x32</td><td>I2C-Adresse</td><td>I2C-Adressen, die den Sensoren beim Start zugewiesen werden. Nur ändern, wenn sie mit anderen I2C-Geräten kollidieren.</td></tr>
-<tr><td><code>MOTOR_ON</code><br><code>MOTOR_OFF</code></td><td>HIGH / LOW</td><td>Pegel</td><td>Logikpegel, die einen Motor ein- bzw. ausschalten. Vertauschen, wenn der Treiber invertiert arbeitet.</td></tr>
+<tr><td><code>MOTOR_ON</code><br><code>MOTOR_OFF</code></td><td>HIGH / LOW</td><td>Pegel</td><td>MOTOR_ON legt die Ansteuerpolarität fest: Bei HIGH wird der Motor mit High-Pegel eingeschaltet, bei LOW wird das PWM-Signal invertiert (falls der Treiber invertiert arbeitet). MOTOR_OFF ist der Gegenpegel; der aktuelle Code verwendet ihn nicht separat.</td></tr>
 </tbody></table></div>
 </section>
