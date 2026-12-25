@@ -5,21 +5,26 @@
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="shortcut icon" href="favicon.ico">
-  <title>Dzhmil — For makers</title>
+  <title>Dzhmil — For Makers</title>
 
   <link rel="stylesheet" href="style.css">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MQHVL6PN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 </head>
 <body>
 
 <header class="site-header">
   <div class="logo-block">
-    <a href="index.html" class="logo-link" aria-label="main_page">
+    <a href="index_en.html" class="logo-link" aria-label="Home page">
       <img src="logo1.png" alt="logo1" class="site-logo">
     </a>
     <br>
   </div>
 </header>
-
 
   <section class="page-content intro-section">
 <div class="logo-title-block">
@@ -28,33 +33,120 @@
 
 <br>
 
-    <p lang="en"><b>
-      Dzhmil — information for makers, developers, and builders
+    <p><b>
+      Information for makers and developers
     </b></p>
   </section>
 
   <section class="page-content menu-section" aria-label="Site sections">
     <nav class="oval-button-menu">
-        <a href="user_en.html" class="oval-button">For users</a>
-        <a href="maker_en.html" class="oval-button active">For makers</a>
-        <a href="thanks_en.html" class="oval-button">Thanks</a>
-        <a href="index_en.html" class="oval-button">English</a>
-        <a href="index_de.html" class="oval-button">Deutsch</a>
+        <a href="index_en.html" class="oval-button">Home</a>
+        <a href="user_en.html" class="oval-button">For Users</a>
+        <a href="maker_en.html" class="oval-button active">For Makers</a>
+        <a href="thanks_en.html" class="oval-button">Acknowledgments</a>
+        <span class="menu-break"></span>
+        <a href="index.html" class="oval-button" lang="uk">Українська</a>
+        <a href="index_de.html" class="oval-button" lang="de">Deutsch</a>
     </nav>
   </section>
 
   <main>
     <section class="page-content characteristics-section">
+      <img src="img/d2.jpg" alt="" class="responsive-img"><BR>
+
       <h2>For makers:</h2>
 
+Dzhmil is a reproducible assistive design based on readily available components. The design and software may be studied, reproduced, and improved in accordance with the terms of the stated licenses.
+<BR><BR>
+
+      <img src="img/m1.jpg" alt="" class="responsive-img"><BR>
+
       <ul class="characteristics-list">
+
+Assemblies and parts:
+
+<BR><br><b>Electronics:</b><BR>
+<br>microcontroller (ESP32)
+<br>three ToF distance sensors (VL53L1X) with protective covers
+<br>two motor drivers (TB6612FNG)
+<br>two 10 kΩ resistors
+<br>electrolytic capacitor, 220 µF 10 V
+<br>electrolytic capacitor, 470 µF 10 V
+<br>connecting wires
+<br>three 3 V vibration motors (7 x 25 mm)
+<BR><br><b>Power supply:</b><BR>
+<br>two new 18650 cells of the same model and capacity with a similar charge level, preferably from the same batch (nominal voltage 3.6–3.7 V, fully charged 4.2 V). High-capacity cells of more than 3000 mAh are recommended
+<br>battery holder for parallel connection
+<br>TP4056 charging module with battery protection
+<br>voltage converter (TPS63070)
+<br>switch, 10 x 15 mm
+<BR><br><b>Housing and fastenings:</b><BR>
+<br>housing (3D-printed, two parts)
+<br>latch (3D-printed, two parts)
+<br>adjustment brackets (3D-printed, two pieces)
+<br>elastic strap holder (3D-printed)
+<br>30 mm side-release buckle (two pieces)
+<br>four self-tapping screws to join the housing parts
+<br>elastic strap, 60 mm wide (1.5 m)
+<br>elastic strap, 50 mm wide (25 cm)
+<br>elastic strap, 30 mm wide (1 m)
+<br><br>
         <li>
-Under development
+          During manufacture and assembly, make sure the housing, fastenings, and wires can withstand the stresses of everyday use: strap tension, moderate knocks, and repeated disassembly for repairs. Pay particular attention to mounting the sensors securely and protecting the wires from kinking and chafing.
+        </li>
+        <li>
+          The electronic boards must be firmly fixed inside the housing and insulated from accidental contact with other parts. The sensor mounting must keep the sensors immobile and correctly oriented, with nothing obstructing their optical windows. Do not let glue get onto the optical surfaces of the sensors.
+        </li>
+        <li>
+          The opening in the bottom of the housing lets the user’s helpers check charging: a red light means the batteries are charging, and a blue light means charging is complete.
+        </li>
+        <li>
+          After assembly, be sure to check each sensor and its vibration motor, the simultaneous response of several sensors, the change in pulse frequency with the distance to an obstacle, all low-battery signals, and the charging system. Make sure nothing obstructs the sensors’ optical windows and that the housing and fastenings are secure.
+        </li>
+        <li>
+          Before handing the device over to the user, demonstrate it if possible, and explain what the vibration signals mean and what to do when the battery is low. Also recommend reading the materials in the “For Users” section of the website.
+        </li>
+        <li>
+          If you plan to change the device’s program code, read the description of the main settings in the corresponding file. The main settings are described <a href="settings/index.html">in the files in this folder</a>.
+        </li>
+        <li>
+          Calibrating the battery voltage measurement: after assembling the device, check the accuracy of the voltage reading. Measure the voltage of the battery pack with a multimeter and compare it with the value shown in the Serial Monitor in the line Battery 1S2P: … V. To calculate the calibration factor, divide the multimeter reading by the program’s reading. Enter the result in the BATTERY_CALIBRATION_FACTOR parameter.
+        </li>
+
+      <img src="img/m2.jpg" alt="" class="responsive-img"><br><br>
+      <img src="img/m3.jpg" alt="" class="responsive-img"><br><br>
+      <img src="img/m4.jpg" alt="" class="responsive-img"><br><br>
+
+
+The Dzhmil housing, the latch for the 60 mm strap, the adjustment brackets, and the elastic strap holder can be 3D-printed. If possible, we recommend using yellow and black plastic, as shown in the picture:<BR>
+      <img src="img/m5.jpg" alt="" class="responsive-img"><BR><br>
+
+<CENTER>
+<a href="stl/index.html" class="oval-button">Required .stl files</a>
+
+<a href="soft/index.html" class="oval-button">Sketch for Visual Studio Code + PlatformIO</a>
+
+<BR><BR><BR>
+
+As a maker, you should explain to the user that Dzhmil is a supplementary orientation aid and does not replace a white or red-and-white cane, a guide dog, or orientation and mobility skills. The device may fail to detect some obstacles, including holes, curbs, stairs, glass, thin objects, and anything outside the sensors’ field of view. <BR><BR>
+
+The project authors do not guarantee that the device will operate without failure. To the extent permitted by applicable law, they accept no liability for injuries, property damage, or other harm connected with its use, including harm caused by an undetected obstacle. The device does not guarantee that every obstacle will be detected and must not be the only means of ensuring safety while moving around.<BR><BR>
+
+<B>Are you able and willing to help the project? Write to dzhmil.assist@gmail.com</B>
+
+</CENTER>
+
       </ul>
     </section>
 
     <section class="page-content status-section">
-      <p>Technical materials will be expanded during development.</p>
+      <p>Wiring diagrams:</p><BR>
+
+      <img src="img/s1.jpg" alt="" class="responsive-img"><br><br><br>
+      <img src="img/s2.jpg" alt="" class="responsive-img"><br><br><br>
+      <img src="img/s3.jpg" alt="" class="responsive-img"><br><br><br>
+      <img src="img/s4.jpg" alt="" class="responsive-img"><br><br><br>
+
     </section>
   </main>
 
@@ -64,74 +156,38 @@ Under development
 
   <footer class="page-content authors-section">
   <h2 id="license-title">Project License</h2>
-
+  <p>© 2026 Anatolii Sakhno, Dariia Sakhno. The Dzhmil project.</p>
   <p>
-    © 2026 Anatolii Sakhno, Dariia Sakhno. Dzhmil Project.
+    The documentation, electrical diagrams, drawings, instructions, images, and 3D models of the Dzhmil project are distributed under the
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" target="_blank" rel="license noopener noreferrer">
+      Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+    </a> license.
   </p>
-
+  <p>You may copy, manufacture, modify, and share these materials, provided that you credit the authors, keep the same license, and use them for noncommercial purposes only.</p>
   <p>
-    The documentation, electrical diagrams, drawings, instructions,
-    images, and 3D models of the Dzhmil Project are licensed under the
-    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
-       target="_blank"
-       rel="license noopener noreferrer">
-      Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
-      License (CC BY-NC-SA 4.0)
-    </a>.
+    The program code and firmware of the Dzhmil project are distributed under the
+    <a href="https://polyformproject.org/licenses/noncommercial/1.0.0/" target="_blank" rel="license noopener noreferrer">
+      PolyForm Noncommercial License 1.0.0</a>.
   </p>
-
-  <p>
-    You may copy, manufacture, modify, and distribute these materials,
-    provided that appropriate credit is given, the same license is retained,
-    and the materials are used exclusively for non-commercial purposes.
-  </p>
-
-  <p>
-    The source code and firmware of the Dzhmil Project are licensed under the
-    <a href="https://polyformproject.org/licenses/noncommercial/1.0.0/"
-       target="_blank"
-       rel="license noopener noreferrer">
-      PolyForm Noncommercial License 1.0.0
-    </a>.
-  </p>
-
-  <p>
-    The code may be viewed, copied, modified, and used for non-commercial
-    purposes in accordance with the terms of this license.
-  </p>
+  <p>You may view, copy, modify, and use the code for noncommercial purposes in accordance with the terms of that license.</p>
 <p>
-  The Dzhmil Project uses the
-  <a href="https://github.com/pololu/vl53l1x-arduino" target="_blank" rel="noopener">
-    VL53L1X
-  </a>
-  library (version 1.3.1, developed by
-  <a href="https://www.pololu.com/" target="_blank" rel="noopener">
-    Pololu Corporation
-  </a>),
-  which is distributed under the terms of the
-  <a href="https://opensource.org/license/bsd-3-clause" target="_blank" rel="noopener">
-    BSD 3-Clause License
-  </a>.
-  The copyright for this library belongs to
-  <a href="https://www.st.com/" target="_blank" rel="noopener">
-    STMicroelectronics
-  </a>
+  The Dzhmil project uses the
+  <a href="https://github.com/pololu/vl53l1x-arduino" target="_blank" rel="noopener">VL53L1X</a>
+  library (version 1.3.1, by
+  <a href="https://www.pololu.com/" target="_blank" rel="noopener">Pololu Corporation</a>),
+  distributed under the
+  <a href="https://opensource.org/license/bsd-3-clause" target="_blank" rel="noopener">BSD 3-Clause License</a>.
+  The copyright in this library belongs to
+  <a href="https://www.st.com/" target="_blank" rel="noopener">STMicroelectronics</a>
   and
-  <a href="https://www.pololu.com/" target="_blank" rel="noopener">
-    Pololu Corporation
-  </a>,
-  and its use is governed by the terms of that license.
+  <a href="https://www.pololu.com/" target="_blank" rel="noopener">Pololu Corporation</a>
+  and is subject to the terms of that license.
 </p>
+  <p>Commercial manufacture, sale, or other commercial use of the Dzhmil project’s materials and program code covered by the noncommercial licenses above is permitted only with the prior written consent of the authors. This condition does not apply to third-party components, which have their own licenses.</p>
+  <p>dzhmil.assist@gmail.com</p>
 
-  <p>
+  <img src="qrcode.png" alt="" class="responsive-img"><BR>
 
-      Commercial manufacturing, sale, or any other commercial use of the
-      Dzhmil Project materials or source code is permitted only with separate
-      written permission from the authors.
-
-  </p>
-</section>
-    <p>dzhmil.assist@gmail.com</p>
   </footer>
 
   <script>

@@ -5,137 +5,188 @@
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="shortcut icon" href="favicon.ico">
-  <title>Dzhmil — Für Maker</title>
+  <title>Dschmil — Für den Nachbau</title>
 
   <link rel="stylesheet" href="style.css">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MQHVL6PN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 </head>
 <body>
 
 <header class="site-header">
   <div class="logo-block">
-    <a href="index.html" class="logo-link" aria-label="main_page">
+    <a href="index_de.html" class="logo-link" aria-label="Zur Startseite">
       <img src="logo1.png" alt="logo1" class="site-logo">
     </a>
     <br>
   </div>
 </header>
 
-
   <section class="page-content intro-section">
 <div class="logo-title-block">
   <img src="logo2.png" alt="Dzhmil" class="site-logo">
 </div>
 
-
 <br>
 
-    <p lang="de"><b>
-      Dzhmil — Informationen für Maker, Entwickler und Konstrukteure
+    <p><b>
+      Informationen für den Nachbau und die Weiterentwicklung
     </b></p>
   </section>
 
-  <section class="page-content menu-section" aria-label="Website-Bereiche">
+  <section class="page-content menu-section" aria-label="Bereiche der Website">
     <nav class="oval-button-menu">
+        <a href="index_de.html" class="oval-button">Startseite</a>
         <a href="user_de.html" class="oval-button">Für Nutzer</a>
-        <a href="maker_de.html" class="oval-button active">Für Maker</a>
+        <a href="maker_de.html" class="oval-button active">Für den Nachbau</a>
         <a href="thanks_de.html" class="oval-button">Danksagungen</a>
-        <a href="index_en.html" class="oval-button">English</a>
-        <a href="index_de.html" class="oval-button">Deutsch</a>
+        <span class="menu-break"></span>
+        <a href="index.html" class="oval-button" lang="uk">Українська</a>
+        <a href="index_en.html" class="oval-button" lang="en">English</a>
     </nav>
   </section>
 
   <main>
     <section class="page-content characteristics-section">
-      <h2>Für Maker:</h2>
+      <img src="img/d2.jpg" alt="" class="responsive-img"><BR>
+
+      <h2>Für den Nachbau:</h2>
+
+„Dschmil“ ist eine nachbaubare Assistenzlösung aus leicht erhältlichen Komponenten. Konstruktion und Software dürfen gemäß den Bedingungen der genannten Lizenzen untersucht, nachgebaut und verbessert werden.
+<BR><BR>
+
+      <img src="img/m1.jpg" alt="" class="responsive-img"><BR>
 
       <ul class="characteristics-list">
 
-In Entwicklung
+Baugruppen und Teile:
+
+<BR><br><b>Elektronik:</b><BR>
+<br>Mikrocontroller (ESP32)
+<br>drei ToF-Abstandssensoren (VL53L1X) mit Schutzhauben
+<br>zwei Motortreiber (TB6612FNG)
+<br>zwei Widerstände mit 10 kΩ
+<br>Elektrolytkondensator 220 µF 10 V
+<br>Elektrolytkondensator 470 µF 10 V
+<br>Verbindungsleitungen
+<br>drei 3-V-Vibrationsmotoren (7 x 25 mm)
+<BR><br><b>Stromversorgung:</b><BR>
+<br>zwei neue 18650-Akkus gleichen Modells und gleicher Kapazität mit ähnlichem Ladestand, möglichst aus derselben Charge (Nennspannung 3,6–3,7 V, voll geladen 4,2 V). Empfohlen werden Akkus mit einer hohen Kapazität von mehr als 3000 mAh
+<br>Akkuhalter für Parallelschaltung
+<br>TP4056-Lademodul mit Akku-Schutzschaltung
+<br>Spannungswandler (TPS63070)
+<br>Schalter, 10 x 15 mm
+<BR><br><b>Gehäuse und Befestigung:</b><BR>
+<br>Gehäuse (3D-Druck, zwei Teile)
+<br>Verschluss (3D-Druck, zwei Teile)
+<br>Verstellbügel (3D-Druck, zwei Stück)
+<br>Halter für die elastischen Bänder (3D-Druck)
+<br>Steckschnalle 30 mm (zwei Stück)
+<br>vier selbstschneidende Schrauben zum Verbinden der Gehäuseteile
+<br>elastisches Band, 60 mm breit (1,5 m)
+<br>elastisches Band, 50 mm breit (25 cm)
+<br>elastisches Band, 30 mm breit (1 m)
+<br><br>
+        <li>
+          Achten Sie bei Herstellung und Montage darauf, dass Gehäuse, Befestigungen und Leitungen den Belastungen des täglichen Gebrauchs standhalten: Gurtzug, mäßige Stöße und wiederholtes Zerlegen bei Reparaturen. Achten Sie besonders auf die sichere Befestigung der Sensoren und den Schutz der Leitungen vor Knicken und Durchscheuern.
+        </li>
+        <li>
+          Die Platinen müssen im Gehäuse sicher befestigt und gegen zufälligen Kontakt mit anderen Teilen isoliert werden. Die Befestigung muss die Sensoren unbeweglich und richtig ausgerichtet halten, ohne dass etwas ihre optischen Fenster verdeckt. Lassen Sie keinen Klebstoff auf die optischen Flächen der Sensoren gelangen.
+        </li>
+        <li>
+          Durch die Öffnung an der Unterseite des Gehäuses können Helfer des Nutzers den Ladevorgang kontrollieren: Rotes Licht bedeutet, dass die Akkus laden, blaues, dass der Ladevorgang abgeschlossen ist.
+        </li>
+        <li>
+          Prüfen Sie nach der Montage unbedingt jeden Sensor und den zugehörigen Vibrationsmotor, das gleichzeitige Ansprechen mehrerer Sensoren, die Änderung der Impulsfrequenz je nach Abstand zum Hindernis, alle Warnsignale bei niedrigem Akkustand und das Ladesystem. Vergewissern Sie sich, dass nichts die optischen Fenster verdeckt und Gehäuse und Befestigungen sicher sitzen.
+        </li>
+        <li>
+          Führen Sie das Gerät vor der Übergabe möglichst vor und erklären Sie, was die Vibrationssignale bedeuten und was bei niedrigem Akkustand zu tun ist. Empfehlen Sie außerdem die Informationen im Bereich „Für Nutzer“ auf der Website.
+        </li>
+        <li>
+          Wenn Sie den Programmcode des Geräts ändern möchten, lesen Sie die Beschreibung der wichtigsten Einstellungen in der entsprechenden Datei. Die wichtigsten Einstellungen sind <a href="settings/index.html">in den Dateien in diesem Ordner</a> beschrieben.
+        </li>
+        <li>
+          Kalibrierung der Akkuspannungsmessung: Prüfen Sie nach der Montage die Messgenauigkeit. Messen Sie die Spannung des Akkupacks mit einem Multimeter und vergleichen Sie sie mit dem Wert im Serial Monitor in der Zeile Battery 1S2P: … V. Den Kalibrierfaktor erhalten Sie, indem Sie den Multimeterwert durch den Programmwert teilen. Tragen Sie das Ergebnis beim Parameter BATTERY_CALIBRATION_FACTOR ein.
+        </li>
+
+      <img src="img/m2.jpg" alt="" class="responsive-img"><br><br>
+      <img src="img/m3.jpg" alt="" class="responsive-img"><br><br>
+      <img src="img/m4.jpg" alt="" class="responsive-img"><br><br>
+
+
+Das Gehäuse von „Dschmil“, der Verschluss für das 60-mm-Band, die Verstellbügel und der Halter für die elastischen Bänder lassen sich im 3D-Druck herstellen. Nach Möglichkeit empfehlen wir gelben und schwarzen Kunststoff wie auf dem Bild:<BR>
+      <img src="img/m5.jpg" alt="" class="responsive-img"><BR><br>
+
+<CENTER>
+<a href="stl/index.html" class="oval-button">Benötigte STL-Dateien</a>
+
+<a href="soft/index.html" class="oval-button">Sketch für Visual Studio Code + PlatformIO</a>
+
+<BR><BR><BR>
+
+Wenn Sie das Gerät bauen, sollten Sie dem Nutzer erklären, dass „Dschmil“ eine ergänzende Orientierungshilfe ist und weder den weißen oder weiß-roten Langstock noch einen Blindenführhund oder Fertigkeiten in Orientierung und Mobilität ersetzt. Manche Hindernisse erkennt das Gerät möglicherweise nicht, darunter Löcher, Bordsteine, Treppen, Glas, dünne Gegenstände und alles, was außerhalb des Erfassungsbereichs der Sensoren liegt. <BR><BR>
+
+Die Autoren des Projekts übernehmen keine Gewähr für den störungsfreien Betrieb des Geräts. Soweit gesetzlich zulässig, haften sie nicht für Verletzungen, Sachschäden oder sonstige Schäden im Zusammenhang mit seiner Nutzung, auch nicht infolge eines nicht erkannten Hindernisses. Das Gerät garantiert nicht, dass alle Hindernisse erkannt werden, und darf nicht das einzige Mittel zur Absicherung bei der Fortbewegung sein.<BR><BR>
+
+<B>Sie können und möchten das Projekt unterstützen? Schreiben Sie an dzhmil.assist@gmail.com</B>
+
+</CENTER>
 
       </ul>
     </section>
 
     <section class="page-content status-section">
-      <p>Technische Materialien werden im Laufe der Entwicklung ergänzt.</p>
+      <p>Schaltpläne:</p><BR>
+
+      <img src="img/s1.jpg" alt="" class="responsive-img"><br><br><br>
+      <img src="img/s2.jpg" alt="" class="responsive-img"><br><br><br>
+      <img src="img/s3.jpg" alt="" class="responsive-img"><br><br><br>
+      <img src="img/s4.jpg" alt="" class="responsive-img"><br><br><br>
+
     </section>
   </main>
 
-  <section class="page-content slogan-section" aria-label="Projektslogan">
+  <section class="page-content slogan-section" aria-label="Slogan des Projekts">
     <div id="random-slogan" class="random-slogan"></div>
   </section>
 
   <footer class="page-content authors-section">
-  <h2 id="license-title">Projektlizenz</h2>
-
+  <h2 id="license-title">Lizenz des Projekts</h2>
+  <p>© 2026 Anatolii Sakhno, Dariia Sakhno. Projekt „Dschmil“.</p>
   <p>
-    © 2026 Anatolii Sakhno, Dariia Sakhno. Projekt Dzhmil.
+    Dokumentation, Schaltpläne, Zeichnungen, Anleitungen, Bilder und 3D-Modelle des Projekts „Dschmil“ stehen unter der Lizenz
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="license noopener noreferrer">
+      Creative Commons Namensnennung – Nicht kommerziell – Weitergabe unter gleichen Bedingungen 4.0 International (CC BY-NC-SA 4.0)</a>.
   </p>
-
+  <p>Sie dürfen diese Materialien kopieren, danach fertigen, verändern und weitergeben, sofern Sie die Urheber nennen, dieselbe Lizenz beibehalten und sie ausschließlich nicht kommerziell nutzen.</p>
   <p>
-    Die Dokumentation, elektrischen Schaltpläne, Zeichnungen, Anleitungen,
-    Bilder und 3D-Modelle des Projekts Dzhmil stehen unter der Lizenz
-    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de"
-       target="_blank"
-       rel="license noopener noreferrer">
-      Creative Commons Namensnennung – Nicht-kommerziell –
-      Weitergabe unter gleichen Bedingungen 4.0 International
-      (CC BY-NC-SA 4.0)
-    </a>.
+    Programmcode und Firmware des Projekts „Dschmil“ stehen unter der
+    <a href="https://polyformproject.org/licenses/noncommercial/1.0.0/" target="_blank" rel="license noopener noreferrer">
+      PolyForm Noncommercial License 1.0.0</a>.
   </p>
-
-  <p>
-    Diese Materialien dürfen kopiert, hergestellt, verändert und
-    weitergegeben werden, sofern die Urheberschaft angegeben wird,
-    dieselbe Lizenz beibehalten wird und die Nutzung ausschließlich
-    zu nicht-kommerziellen Zwecken erfolgt.
-  </p>
-
-  <p>
-    Der Quellcode und die Firmware des Projekts Dzhmil stehen unter der
-    <a href="https://polyformproject.org/licenses/noncommercial/1.0.0/"
-       target="_blank"
-       rel="license noopener noreferrer">
-      PolyForm Noncommercial License 1.0.0
-    </a>.
-  </p>
-
-  <p>
-    Der Code darf gemäß den Bedingungen dieser Lizenz eingesehen,
-    kopiert, verändert und zu nicht-kommerziellen Zwecken verwendet werden.
-  </p>
-
+  <p>Der Code darf zu nicht kommerziellen Zwecken gemäß den Bedingungen dieser Lizenz eingesehen, kopiert, verändert und genutzt werden.</p>
 <p>
-  Das Projekt Dzhmil verwendet die
-  <a href="https://github.com/pololu/vl53l1x-arduino" target="_blank" rel="noopener">
-    VL53L1X
-  </a>
-  -Bibliothek (Version 1.3.1, entwickelt von
-  <a href="https://www.pololu.com/" target="_blank" rel="noopener">
-    Pololu Corporation
-  </a>),
-  die unter den Bedingungen der
-  <a href="https://opensource.org/license/bsd-3-clause" target="_blank" rel="noopener">
-    BSD-3-Clause-Lizenz
-  </a>
-  veröffentlicht wird.
-  Die Urheberrechte an dieser Bibliothek liegen bei
-  <a href="https://www.st.com/" target="_blank" rel="noopener">
-    STMicroelectronics
-  </a>
+  Das Projekt „Dschmil“ verwendet die Bibliothek
+  <a href="https://github.com/pololu/vl53l1x-arduino" target="_blank" rel="noopener">VL53L1X</a>
+  (Version 1.3.1, Autor:
+  <a href="https://www.pololu.com/" target="_blank" rel="noopener">Pololu Corporation</a>),
+  die unter der
+  <a href="https://opensource.org/license/bsd-3-clause" target="_blank" rel="noopener">BSD-3-Clause-Lizenz</a>
+  verbreitet wird. Die Urheberrechte an dieser Bibliothek liegen bei
+  <a href="https://www.st.com/" target="_blank" rel="noopener">STMicroelectronics</a>
   und der
-  <a href="https://www.pololu.com/" target="_blank" rel="noopener">
-    Pololu Corporation
-  </a>.
-  Ihre Nutzung unterliegt den Bestimmungen dieser Lizenz.
+  <a href="https://www.pololu.com/" target="_blank" rel="noopener">Pololu Corporation</a>;
+  es gelten die Bedingungen der genannten Lizenz.
 </p>
+  <p>Die kommerzielle Herstellung, der Verkauf oder eine andere kommerzielle Nutzung der Materialien und des Programmcodes des Projekts „Dschmil“, die unter die oben genannten nicht kommerziellen Lizenzen fallen, ist nur mit vorheriger schriftlicher Zustimmung der Autoren zulässig. Dies gilt nicht für Komponenten Dritter, die eigenen Lizenzen unterliegen.</p>
+  <p>dzhmil.assist@gmail.com</p>
 
+  <img src="qrcode.png" alt="" class="responsive-img"><BR>
 
-  <p>
-      Die kommerzielle Herstellung, der Verkauf oder jede andere
-      kommerzielle Nutzung der Projektmaterialien oder des Quellcodes
-      ist nur mit einer gesonderten schriftlichen Genehmigung der Autoren erlaubt.
-  </p>
-    <p>dzhmil.assist@gmail.com</p>
   </footer>
 
   <script>
