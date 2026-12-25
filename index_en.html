@@ -6,20 +6,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="shortcut icon" href="favicon.ico">
   <title>Dzhmil</title>
-
   <link rel="stylesheet" href="style.css">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MQHVL6PN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 </head>
 <body>
 
-<header class="site-header">
-  <div class="logo-block">
-    <a href="index.html" class="logo-link" aria-label="main_page">
+  <header class="site-header">
+    <div class="logo-block">
       <img src="logo1.png" alt="logo1" class="site-logo">
-    </a>
-    <br>
-  </div>
-</header>
-
+      <br>
+    </div>
+  </header>
 
   <section class="page-content intro-section">
 
@@ -27,32 +29,87 @@
   <img src="logo2.png" alt="Dzhmil" class="site-logo">
 </div>
 
-    <BR><p lang="en"><b>
-      Dzhmil — Ukrainian assistive device for blind and visually impaired people
+    <p><b><br>
+      A Ukrainian assistive device for blind, deafblind,<br> and visually impaired people
     </b></p>
+
+    <p lang="uk"><b>
+      Джміль — український асистивний пристрій для незрячих, сліпоглухих та людей із порушеннями зору
+    </b></p>
+
+    <p lang="de"><b>
+      Dschmil — Ukrainisches Assistenzgerät für blinde, taubblinde und sehbehinderte Menschen
+    </b></p>
+
   </section>
 
   <section class="page-content menu-section" aria-label="Site sections">
     <nav class="oval-button-menu">
-        <a href="user_en.html" class="oval-button">For users</a>
-        <a href="maker_en.html" class="oval-button">For makers</a>
-        <a href="thanks_en.html" class="oval-button">Thanks</a>
-        <a href="index_en.html" class="oval-button active">English</a>
-        <a href="index_de.html" class="oval-button">Deutsch</a>
+        <a href="index_en.html" class="oval-button active">Home</a>
+        <a href="user_en.html" class="oval-button">For Users</a>
+        <a href="maker_en.html" class="oval-button">For Makers</a>
+        <a href="thanks_en.html" class="oval-button">Acknowledgments</a>
+        <span class="menu-break"></span>
+        <a href="index.html" class="oval-button" lang="uk">Українська</a>
+        <a href="index_de.html" class="oval-button" lang="de">Deutsch</a>
     </nav>
   </section>
 
   <main>
     <section class="page-content characteristics-section">
+
+      <img src="img/d1.jpg" alt="" class="responsive-img"><BR>
+      <img src="img/d2.jpg" alt="" class="responsive-img"><BR>
+
+<ul class="characteristics-list">
+Dzhmil is an assistive device designed to detect obstacles in the upper area in front of blind, deafblind, and visually impaired people as they move. Using tactile signals, it helps them notice in time obstacles that a white cane may not detect.
+<BR><BR>
+The Dzhmil project is a humanitarian initiative. We aim to create an affordable assistive device whose design makers and volunteers can reproduce and give to people who need it.
+<BR><BR>
+</ul>
+
       <h2>Features:</h2>
 
       <ul class="characteristics-list">
-Under development
+        <li>The device uses three laser ToF sensors to detect obstacles and three vibration motors to inform the user by touch.</li>
+        <li>It is worn on the chest, so it “looks” exactly where the person is heading.</li>
+        <li>The motor that vibrates shows the direction of the obstacle: left means an obstacle on the left, center means ahead, right means on the right. The closer the obstacle, the more frequent the vibration pulses.</li>
+        <li>The left and right vibration motors are placed in an elastic strap on both sides of the housing; the center motor is inside the housing itself.</li>
+        <li>Dzhmil detects obstacles in the upper area in front of the user, helping to prevent collisions involving the head, shoulders, and chest.</li>
+        <li>It gives tactile warnings without any sounds, adding no extra noise for the user or people nearby.</li>
+        <li>It is safe for the user and others, provided the operating rules are followed.</li>
+        <li>No lengthy training is needed, because the vibration signals are intuitive to understand.</li>
+        <li>Several motors vibrating at once means that obstacles have been detected in several zones.</li>
+        <li>It works at any light level, including complete darkness.</li>
+        <li>It remains effective in small apartments and narrow corridors.</li>
+        <li>It is powered by common 18650 rechargeable batteries, has a charging module, and can be used while charging from a power bank.</li>
+        <li>It warns of a low battery by vibration, telling the user in advance that charging is needed.</li>
+        <li>It does not replace a white or red-and-white cane or other primary mobility aids, but complements them and makes moving around safer.</li>
+        <li>It is built from inexpensive, readily available components, so <b>the total cost of the device’s electronic components does not exceed €50</b>.</li>
+        <li>The device can be fully reproduced: <b>the authors publish all the necessary documentation, electrical diagrams, 3D printing files, and software free of charge on the project website (dzhmil.in.ua)</b>.</li>
+        <li>The design is simple and requires no advanced specialist qualifications: <b>with the necessary components, electronics repair technicians and electronics hobbyists can assemble the device</b>.</li>
+        <li>Comments in the program code (sketch) make it easier to adjust the settings to a particular user’s needs, the surroundings, or special tasks.</li>
       </ul>
+
+<BR><BR>
+<ul class="characteristics-list">
+
+<b>
+Dzhmil is a supplementary orientation aid and does not replace a white or red-and-white cane, a guide dog, or orientation and mobility skills. It may fail to detect some obstacles, including holes, curbs, stairs, glass, thin objects, and anything outside the sensors’ field of view. <BR><BR>
+
+The project authors do not guarantee that the device will operate without failure. To the extent permitted by applicable law, they accept no liability for injuries, property damage, or other harm connected with its use, including harm caused by an undetected obstacle. The device does not guarantee that every obstacle will be detected and must not be the only means of ensuring safety while moving around.
+</b>
+</ul>
+
     </section>
 
     <section class="page-content status-section">
-      <p>Progress: the prototype is currently being tested.</p>
+      <p>
+<b>Current status:</b> development of the first version of the device is complete.<br>
+The next stage is testing with members of the target audience and further improvement of the design.<br>
+
+Are you able and willing to help the project? Write to us: dzhmil.assist@gmail.com
+</p>
     </section>
   </main>
 
@@ -62,75 +119,38 @@ Under development
 
   <footer class="page-content authors-section">
   <h2 id="license-title">Project License</h2>
-
+  <p>© 2026 Anatolii Sakhno, Dariia Sakhno. The Dzhmil project.</p>
   <p>
-    © 2026 Anatolii Sakhno, Dariia Sakhno. Dzhmil Project.
+    The documentation, electrical diagrams, drawings, instructions, images, and 3D models of the Dzhmil project are distributed under the
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" target="_blank" rel="license noopener noreferrer">
+      Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+    </a> license.
   </p>
-
+  <p>You may copy, manufacture, modify, and share these materials, provided that you credit the authors, keep the same license, and use them for noncommercial purposes only.</p>
   <p>
-    The documentation, electrical diagrams, drawings, instructions,
-    images, and 3D models of the Dzhmil Project are licensed under the
-    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
-       target="_blank"
-       rel="license noopener noreferrer">
-      Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
-      License (CC BY-NC-SA 4.0)
-    </a>.
+    The program code and firmware of the Dzhmil project are distributed under the
+    <a href="https://polyformproject.org/licenses/noncommercial/1.0.0/" target="_blank" rel="license noopener noreferrer">
+      PolyForm Noncommercial License 1.0.0</a>.
   </p>
-
-  <p>
-    You may copy, manufacture, modify, and distribute these materials,
-    provided that appropriate credit is given, the same license is retained,
-    and the materials are used exclusively for non-commercial purposes.
-  </p>
-
-  <p>
-    The source code and firmware of the Dzhmil Project are licensed under the
-    <a href="https://polyformproject.org/licenses/noncommercial/1.0.0/"
-       target="_blank"
-       rel="license noopener noreferrer">
-      PolyForm Noncommercial License 1.0.0
-    </a>.
-  </p>
-
-  <p>
-    The code may be viewed, copied, modified, and used for non-commercial
-    purposes in accordance with the terms of this license.
-  </p>
-
+  <p>You may view, copy, modify, and use the code for noncommercial purposes in accordance with the terms of that license.</p>
 <p>
-  The Dzhmil Project uses the
-  <a href="https://github.com/pololu/vl53l1x-arduino" target="_blank" rel="noopener">
-    VL53L1X
-  </a>
-  library (version 1.3.1, developed by
-  <a href="https://www.pololu.com/" target="_blank" rel="noopener">
-    Pololu Corporation
-  </a>),
-  which is distributed under the terms of the
-  <a href="https://opensource.org/license/bsd-3-clause" target="_blank" rel="noopener">
-    BSD 3-Clause License
-  </a>.
-  The copyright for this library belongs to
-  <a href="https://www.st.com/" target="_blank" rel="noopener">
-    STMicroelectronics
-  </a>
+  The Dzhmil project uses the
+  <a href="https://github.com/pololu/vl53l1x-arduino" target="_blank" rel="noopener">VL53L1X</a>
+  library (version 1.3.1, by
+  <a href="https://www.pololu.com/" target="_blank" rel="noopener">Pololu Corporation</a>),
+  distributed under the
+  <a href="https://opensource.org/license/bsd-3-clause" target="_blank" rel="noopener">BSD 3-Clause License</a>.
+  The copyright in this library belongs to
+  <a href="https://www.st.com/" target="_blank" rel="noopener">STMicroelectronics</a>
   and
-  <a href="https://www.pololu.com/" target="_blank" rel="noopener">
-    Pololu Corporation
-  </a>,
-  and its use is governed by the terms of that license.
+  <a href="https://www.pololu.com/" target="_blank" rel="noopener">Pololu Corporation</a>
+  and is subject to the terms of that license.
 </p>
+  <p>Commercial manufacture, sale, or other commercial use of the Dzhmil project’s materials and program code covered by the noncommercial licenses above is permitted only with the prior written consent of the authors. This condition does not apply to third-party components, which have their own licenses.</p>
+  <p>dzhmil.assist@gmail.com</p>
 
-  <p>
+  <img src="qrcode.png" alt="" class="responsive-img"><BR>
 
-      Commercial manufacturing, sale, or any other commercial use of the
-      Dzhmil Project materials or source code is permitted only with separate
-      written permission from the authors.
-
-  </p>
-</section>
-    <p>dzhmil.assist@gmail.com</p>
   </footer>
 
   <script>
